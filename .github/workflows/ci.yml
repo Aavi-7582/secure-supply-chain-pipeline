@@ -1,0 +1,42 @@
+name: CI Security Pipeline
+
+# Step 1: Define what triggers the pipeline
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+# Step 2: Define the tasks (jobs) to execute
+jobs:
+  build-and-test:
+    # Run this job on a clean, cloud-hosted Ubuntu virtual machine
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 2.1: Pull down your source code onto the virtual machine
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      # Step 2.2: Setup the Node.js runtime environment
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      # Step 2.3: Install project dependencies
+      - name: Install Dependencies
+        run: npm ci
+
+      # Step 2.4: Set up Docker Buildx (advanced tool to build images cleanly)
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # Step 2.5: Test build the Docker image to ensure there are no errors
+      - name: Build Local Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true # Installs the image locally on the GitHub runner runner environment
+          tags: secure-app:test
