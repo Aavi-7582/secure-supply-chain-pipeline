@@ -1,0 +1,12 @@
+{
+  "name": "secure-demo-app",
+  "version": "1.0.0",
+  "description": "A simple API to demonstrate supply chain security",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.22.2"
+  }
+}
